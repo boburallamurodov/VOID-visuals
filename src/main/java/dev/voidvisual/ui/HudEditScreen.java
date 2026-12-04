@@ -70,7 +70,10 @@ public final class HudEditScreen extends Screen {
         HudModule t = at(mx, my);
         if (t == null) t = sel;
         if (t == null) return false;
-        if (hasShiftDown()) t.opacity.set(t.opacity.d() + v * 5);
+                long hnd = client.getWindow().getHandle();
+        boolean shift = org.lwjgl.glfw.GLFW.glfwGetKey(hnd, org.lwjgl.glfw.GLFW.GLFW_KEY_LEFT_SHIFT) == org.lwjgl.glfw.GLFW.GLFW_PRESS
+                || org.lwjgl.glfw.GLFW.glfwGetKey(hnd, org.lwjgl.glfw.GLFW.GLFW_KEY_RIGHT_SHIFT) == org.lwjgl.glfw.GLFW.GLFW_PRESS;
+        if (shift) t.opacity.set(t.opacity.d() + v * 5);
         else t.scale.set(t.scale.d() + v * 0.1);
         return true;
     }
