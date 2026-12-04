@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "voidvisual",
+  "version": "${version}",
+  "name": "Void Visual",
+  "description": "Client-side combat, render and HUD toolkit with a modern ClickGUI.",
+  "authors": ["Void Visual"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.voidvisual.VoidVisual"]
+  },
+  "mixins": ["voidvisual.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
